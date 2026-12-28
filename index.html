@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GHN Library — One Repository Link. Every App Available.</title>
+  <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/RadhityaOG/RadhityaOG/main/assets/IMG_7495.jpeg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -158,18 +159,144 @@
     .toast-hidden { opacity: 0; transform: translate(-50%, 16px); pointer-events: none; }
     .toast-visible { opacity: 1; transform: translate(-50%, 0); }
 
+    /* Unified Cross-Site Transition */
+    #ghn-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #ghn-transition::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(480px circle at 50% 45%, rgba(139, 92, 246, 0.16), transparent 65%);
+      pointer-events: none;
+    }
+
+    #ghn-transition.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .ghn-t-mark {
+      position: relative;
+      display: flex;
+      height: 3.5rem;
+      width: 3.5rem;
+      overflow: hidden;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(139, 92, 246, 0.45);
+      background: rgba(139, 92, 246, 0.14);
+      color: #8b5cf6;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+      transform: scale(0.92);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 0 28px rgba(139, 92, 246, 0.25);
+    }
+
+    .ghn-t-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ghn-t-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #ghn-transition.active .ghn-t-mark {
+      transform: scale(1);
+    }
+
+    .ghn-t-bar {
+      position: relative;
+      width: 7rem;
+      height: 2px;
+      overflow: hidden;
+      border-radius: 9999px;
+      background: rgba(139, 92, 246, 0.18);
+    }
+
+    .ghn-t-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: #8b5cf6;
+      border-radius: 9999px;
+      animation: ghnSlide 0.75s ease-in-out infinite alternate;
+    }
+
+    @keyframes ghnSlide {
+      from { transform: translateX(-10%); }
+      to { transform: translateX(135%); }
+    }
+
+    main {
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease;
+    }
+
+    html.ghn-leaving main {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.99);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
       .marquee-track { animation: none !important; flex-wrap: wrap; justify-content: center; width: 100%; }
       .marquee-wrap { mask-image: none; -webkit-mask-image: none; }
-      .bento-card, .drawer-transition, .floating-glass, .faq-body, .faq-icon { transition: none !important; }
+      .bento-card, .drawer-transition, .floating-glass, .faq-body, .faq-icon, #ghn-transition, .ghn-t-mark, main { transition: none !important; }
+      .ghn-t-bar::after { animation: none !important; width: 100%; }
     }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-[#8b5cf6]/30 selection:text-white">
+  <div id="ghn-transition" aria-hidden="true">
+    <div class="ghn-t-mark">
+      <img
+        src="https://raw.githubusercontent.com/RadhityaOG/RadhityaOG/main/assets/IMG_7495.jpeg"
+        alt=""
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <span class="ghn-t-fallback">G</span>
+    </div>
+    <div class="ghn-t-bar"></div>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('ghn-theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+        if (sessionStorage.getItem('ghn-nav') === '1') {
+          document.getElementById('ghn-transition').classList.add('active');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <div class="bg-ambient" aria-hidden="true"></div>
 
-  <!-- Clean Floating Navbar (Identical to Profile & WA Bot) -->
+  <!-- Clean Floating Navbar -->
   <div class="fixed top-4 left-0 right-0 z-40 px-4">
     <header
       id="floatingNav"
@@ -179,8 +306,14 @@
         href="https://radhityaog.github.io/"
         class="flex items-center gap-2.5 text-sm font-semibold tracking-tight transition hover:opacity-85"
       >
-        <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-[#8b5cf6]/35 bg-[#8b5cf6]/15 font-mono text-xs font-semibold text-[#8b5cf6]">
-          G
+        <span class="relative flex h-7 w-7 shrink-0 overflow-hidden rounded-full border border-[#8b5cf6]/40 bg-[#8b5cf6]/15">
+          <img
+            src="https://raw.githubusercontent.com/RadhityaOG/RadhityaOG/main/assets/IMG_7495.jpeg"
+            alt="RadhityaOG"
+            class="h-full w-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span style="display:none;" class="absolute inset-0 items-center justify-center font-mono text-xs font-semibold text-[#8b5cf6]">G</span>
         </span>
         <span>RadhityaOG</span>
       </a>
@@ -228,7 +361,7 @@
     </header>
   </div>
 
-  <!-- Overlay & Floating Slide-out Drawer (Garis 3) -->
+  <!-- Overlay & Floating Slide-out Drawer (Garis 3 — Disamakan dengan web lain) -->
   <div
     id="menuOverlay"
     class="fixed inset-0 z-50 hidden bg-black/60 opacity-0 backdrop-blur-sm transition-opacity duration-250"
@@ -259,11 +392,11 @@
 
       <nav class="mt-5 flex flex-col gap-1.5">
         <a
-          href="#top"
-          class="drawer-link flex items-center justify-between rounded-xl border border-[#8b5cf6]/35 bg-[#8b5cf6]/10 px-3.5 py-2.5 text-sm font-medium"
+          href="https://radhityaog.github.io/"
+          class="drawer-link flex items-center justify-between rounded-xl border border-transparent px-3.5 py-2.5 text-sm font-medium transition hover:border-[#8b5cf6]/35 hover:bg-[#8b5cf6]/10"
         >
-          <span>GHN Library (IPA Repo)</span>
-          <span class="font-mono text-[10px] text-[#8b5cf6]">ACTIVE</span>
+          <span data-i18n="navProfile">Profile Hub</span>
+          <span class="font-mono text-xs text-[#8b5cf6]">→</span>
         </a>
         <a
           href="https://radhityaog.github.io/AI-FOR-WHATSAPP/"
@@ -298,7 +431,7 @@
     </div>
   </aside>
 
-  <!-- Main Content (Original Centered Structure + Ambient Profile Palette) -->
+  <!-- Main Content -->
   <main id="top" class="mx-auto max-w-4xl px-4 pt-28 pb-16 sm:px-5">
 
     <!-- 1. Centered Hero -->
@@ -439,7 +572,7 @@
         Step-by-step setup guide.
       </h2>
 
-      <!-- Master URL Box (Non-overlapping Copy Header) -->
+      <!-- Master URL Box -->
       <div class="code-box reveal mt-8 overflow-hidden rounded-2xl">
         <div class="flex items-center justify-between border-b border-[var(--border)] px-4 py-2">
           <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">master repo.json url</span>
@@ -520,6 +653,7 @@
       id: {
         navEcosystem: 'Ekosistem',
         navSubtitle: 'Semua web jalan terpisah, tapi nyambung lewat satu navigasi.',
+        navProfile: 'Profile Hub',
         navOnPage: 'Di Halaman Ini',
         navFeatures: 'Features',
         navSetup: 'Setup Guide',
@@ -548,6 +682,7 @@
       en: {
         navEcosystem: 'Ecosystem',
         navSubtitle: 'Separate repos, unified under one navigation.',
+        navProfile: 'Profile Hub',
         navOnPage: 'On This Page',
         navFeatures: 'Features',
         navSetup: 'Setup Guide',
@@ -855,6 +990,65 @@
         if (Array.isArray(data.apps)) statApps.textContent = data.apps.length.toLocaleString();
       })
       .catch(() => { statApps.textContent = 'Live'; });
+  </script>
+  <script>
+    (() => {
+      const overlay = document.getElementById('ghn-transition');
+      if (!overlay) return;
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const EXIT_MS = reduceMotion ? 0 : 280;
+      let wasInternalNav = false;
+      try { wasInternalNav = sessionStorage.getItem('ghn-nav') === '1'; } catch {}
+
+      function clearOverlay() {
+        document.documentElement.classList.remove('ghn-leaving');
+        overlay.classList.remove('active');
+        try { sessionStorage.removeItem('ghn-nav'); } catch {}
+      }
+
+      function releaseWhenReady() {
+        setTimeout(() => requestAnimationFrame(clearOverlay), wasInternalNav && !reduceMotion ? 140 : 0);
+      }
+
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', releaseWhenReady, { once: true });
+      } else {
+        releaseWhenReady();
+      }
+
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted) clearOverlay();
+      });
+
+      setTimeout(clearOverlay, 1500);
+
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const link = e.target.closest('a[href]');
+        if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+
+        let url;
+        try {
+          url = new URL(link.getAttribute('href'), window.location.href);
+        } catch {
+          return;
+        }
+
+        if (!['http:', 'https:'].includes(url.protocol)) return;
+        if (url.origin !== window.location.origin) return;
+        if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+
+        e.preventDefault();
+        try { sessionStorage.setItem('ghn-nav', '1'); } catch {}
+        document.documentElement.classList.add('ghn-leaving');
+        overlay.classList.add('active');
+
+        setTimeout(() => {
+          window.location.href = url.href;
+        }, EXIT_MS);
+      });
+    })();
   </script>
 </body>
 </html>
