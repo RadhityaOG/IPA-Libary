@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GHN Library — All-in-One iOS IPA Repository</title>
+  <title>GHN Library — One Repository Link. Every App Available.</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,8 +31,9 @@
   <style>
     :root {
       --bg: #f5f5f7;
-      --surface: rgba(255, 255, 255, 0.78);
+      --surface: rgba(255, 255, 255, 0.8);
       --surface-solid: #ffffff;
+      --surface-code: #f0f0f5;
       --border: rgba(24, 24, 27, 0.08);
       --text: #0a0a0c;
       --muted: #52525b;
@@ -43,6 +44,7 @@
       --bg: #050505;
       --surface: rgba(16, 16, 20, 0.68);
       --surface-solid: #0d0d11;
+      --surface-code: rgba(5, 5, 8, 0.72);
       --border: rgba(255, 255, 255, 0.08);
       --text: #f5f5f7;
       --muted: #a1a1aa;
@@ -76,7 +78,7 @@
       border: 1px solid var(--border);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      transition: background-color 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      transition: background-color 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .nav-scrolled {
@@ -97,9 +99,14 @@
     }
 
     .bento-card:hover {
-      border-color: rgba(139, 92, 246, 0.45);
+      border-color: rgba(139, 92, 246, 0.42);
       transform: translateY(-2px);
-      box-shadow: 0 16px 36px -22px rgba(139, 92, 246, 0.45);
+      box-shadow: 0 16px 36px -22px rgba(139, 92, 246, 0.4);
+    }
+
+    .code-box {
+      background: var(--surface-code);
+      border: 1px solid var(--border);
     }
 
     .drawer-transition {
@@ -112,16 +119,11 @@
       transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
     .delay-1 { transition-delay: 80ms; }
     .delay-2 { transition-delay: 160ms; }
     .delay-3 { transition-delay: 240ms; }
 
-    /* Infinite Marquee */
     .marquee-wrap {
       overflow: hidden;
       mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
@@ -131,65 +133,48 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      gap: 0.75rem;
+      align-items: center;
+      gap: 2rem;
       animation: marqueeScroll 24s linear infinite;
     }
 
-    .marquee-wrap:hover .marquee-track {
-      animation-play-state: paused;
-    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
 
     @keyframes marqueeScroll {
       from { transform: translateX(0); }
       to { transform: translateX(-50%); }
     }
 
-    /* Toast */
-    .toast-hidden {
-      opacity: 0;
-      transform: translate(-50%, 16px);
-      pointer-events: none;
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
+    .faq-item[data-open="true"] .faq-body { grid-template-rows: 1fr; }
+    .faq-inner { overflow: hidden; }
+    .faq-icon { transition: transform 0.25s ease; }
+    .faq-item[data-open="true"] .faq-icon { transform: rotate(45deg); }
 
-    .toast-visible {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
+    .toast-hidden { opacity: 0; transform: translate(-50%, 16px); pointer-events: none; }
+    .toast-visible { opacity: 1; transform: translate(-50%, 0); }
 
     @media (prefers-reduced-motion: reduce) {
-      .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-      }
-      .bento-card,
-      .drawer-transition,
-      .floating-glass {
-        transition: none !important;
-      }
-      .marquee-track {
-        animation: none !important;
-        flex-wrap: wrap;
-        justify-content: center;
-        width: 100%;
-      }
-      .marquee-wrap {
-        mask-image: none;
-        -webkit-mask-image: none;
-      }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .marquee-track { animation: none !important; flex-wrap: wrap; justify-content: center; width: 100%; }
+      .marquee-wrap { mask-image: none; -webkit-mask-image: none; }
+      .bento-card, .drawer-transition, .floating-glass, .faq-body, .faq-icon { transition: none !important; }
     }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-[#8b5cf6]/30 selection:text-white">
   <div class="bg-ambient" aria-hidden="true"></div>
 
-  <!-- Floating Glassmorphism Navbar (Identik dengan Profile Hub) -->
+  <!-- Clean Floating Navbar (Identical to Profile & WA Bot) -->
   <div class="fixed top-4 left-0 right-0 z-40 px-4">
     <header
       id="floatingNav"
       class="floating-glass mx-auto flex h-14 max-w-4xl items-center justify-between rounded-2xl px-4"
     >
-      <!-- Logo klik balik ke Profile Hub (tanpa perlu taruh di dalam drawer) -->
       <a
         href="https://radhityaog.github.io/"
         class="flex items-center gap-2.5 text-sm font-semibold tracking-tight transition hover:opacity-85"
@@ -201,7 +186,6 @@
       </a>
 
       <div class="flex items-center gap-2">
-        <!-- Language Toggle (ID / EN) -->
         <button
           id="langBtn"
           type="button"
@@ -213,7 +197,6 @@
           <span id="langEN" class="opacity-50">EN</span>
         </button>
 
-        <!-- Dark / Light Mode Toggle -->
         <button
           id="themeBtn"
           type="button"
@@ -229,7 +212,6 @@
           </svg>
         </button>
 
-        <!-- Hamburger Menu (Garis 3) -->
         <button
           id="menuBtn"
           type="button"
@@ -246,7 +228,7 @@
     </header>
   </div>
 
-  <!-- Overlay & Floating Slide-out Drawer -->
+  <!-- Overlay & Floating Slide-out Drawer (Garis 3) -->
   <div
     id="menuOverlay"
     class="fixed inset-0 z-50 hidden bg-black/60 opacity-0 backdrop-blur-sm transition-opacity duration-250"
@@ -275,7 +257,6 @@
         Semua web jalan terpisah, tapi nyambung lewat satu navigasi.
       </p>
 
-      <!-- Tanpa item Profile/Beranda — konsisten dengan Profile Hub -->
       <nav class="mt-5 flex flex-col gap-1.5">
         <a
           href="#top"
@@ -291,6 +272,13 @@
           <span>AI-FOR-WHATSAPP</span>
           <span class="font-mono text-xs text-[#8b5cf6]">→</span>
         </a>
+
+        <div class="my-2 border-t border-[var(--border)]"></div>
+        <span data-i18n="navOnPage" class="px-3.5 pb-1 font-mono text-[10px] uppercase tracking-widest text-[var(--muted)]">Di Halaman Ini</span>
+        <a href="#features" data-i18n="navFeatures" class="drawer-link rounded-xl px-3.5 py-2 text-xs font-medium text-[var(--muted)] transition hover:bg-[#8b5cf6]/10 hover:text-[var(--text)]">Features</a>
+        <a href="#setup" data-i18n="navSetup" class="drawer-link rounded-xl px-3.5 py-2 text-xs font-medium text-[var(--muted)] transition hover:bg-[#8b5cf6]/10 hover:text-[var(--text)]">Setup Guide</a>
+        <a href="#faq" data-i18n="navFaq" class="drawer-link rounded-xl px-3.5 py-2 text-xs font-medium text-[var(--muted)] transition hover:bg-[#8b5cf6]/10 hover:text-[var(--text)]">FAQ</a>
+
         <div class="my-2 border-t border-[var(--border)]"></div>
         <a
           href="https://github.com/RadhityaOG"
@@ -310,370 +298,279 @@
     </div>
   </aside>
 
-  <!-- Main Content (Asymmetric Bento Grid) -->
-  <main id="top" class="mx-auto max-w-4xl px-4 pt-28 pb-20 sm:px-5">
+  <!-- Main Content (Original Centered Structure + Ambient Profile Palette) -->
+  <main id="top" class="mx-auto max-w-4xl px-4 pt-28 pb-16 sm:px-5">
 
-    <!-- Row 1: Hero Bento + Live Repo Snapshot -->
-    <section class="grid gap-4 md:grid-cols-12">
-      <div class="bento-card reveal md:col-span-8 flex flex-col justify-between rounded-3xl p-6 sm:p-8">
-        <div>
-          <div class="inline-flex items-center gap-2 rounded-full border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 px-3 py-1 font-mono text-[11px] font-medium text-[#8b5cf6]">
-            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-[#8b5cf6]"></span>
-            <span data-i18n="heroBadge">Auto-updated repo.json</span>
-          </div>
+    <!-- 1. Centered Hero -->
+    <section class="reveal flex flex-col items-center text-center">
+      <span
+        data-i18n="heroBadge"
+        class="inline-flex items-center gap-2 rounded-full border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 px-4 py-1.5 font-mono text-[11px] font-medium text-[#8b5cf6]"
+      >
+        All-in-One Master Source
+      </span>
 
-          <p data-i18n="heroLabel" class="mt-5 font-mono text-xs uppercase tracking-widest text-[var(--muted)]">
-            iOS Sideloading Repository
-          </p>
-          <h1 class="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
-            GHN Library <span class="font-normal text-[var(--muted)]">(IPA-Libary)</span>
-          </h1>
-          <p data-i18n="heroDesc" class="mt-3 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-[15px]">
-            Satu link repository all-in-one yang nggabungin puluhan source AltStore komunitas secara otomatis lengkap sama filter duplikat. Siap dipasang di FlekSt0re, ESign, AltStore, SideStore, dan Feather.
-          </p>
-        </div>
+      <h1
+        data-i18n="heroTitle"
+        class="mt-6 max-w-2xl text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl"
+      >
+        One Repository Link. Every App Available.
+      </h1>
 
-        <div class="mt-7 flex flex-wrap gap-3">
-          <button
-            type="button"
-            data-copy-repo
-            data-i18n="btnCopyUrl"
-            class="rounded-xl bg-[#8b5cf6] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#7c3aed]"
-          >
-            Salin Link Repo
-          </button>
-          <a
-            href="#add-source"
-            data-i18n="btnQuickAdd"
-            class="rounded-xl border border-[var(--border)] px-5 py-2.5 text-xs font-medium transition hover:border-[#8b5cf6]/50"
-          >
-            Pasang Sekarang
-          </a>
-          <a
-            href="https://github.com/RadhityaOG/IPA-Libary"
-            target="_blank"
-            rel="noopener"
-            data-i18n="sourceCode"
-            class="rounded-xl border border-[var(--border)] px-5 py-2.5 text-xs font-medium text-[var(--muted)] transition hover:border-[#8b5cf6]/50 hover:text-[var(--text)]"
-          >
-            Source Code ↗
-          </a>
-        </div>
-      </div>
+      <p
+        data-i18n="heroDesc"
+        class="mt-5 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-base"
+      >
+        Puluhan source komunitas terkurasi digabung jadi satu link terstruktur, bikin sideloading iOS jauh lebih simpel buat pemula maupun power user.
+      </p>
 
-      <!-- Snapshot Stats Card -->
-      <div class="bento-card reveal delay-1 md:col-span-4 flex flex-col justify-between rounded-3xl p-6">
-        <div>
-          <span data-i18n="statHeading" class="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
-            Status Repo
-          </span>
-
-          <div class="mt-5 space-y-5">
-            <div>
-              <div id="statApps" class="text-3xl font-bold tracking-tight text-[#8b5cf6]">Sync</div>
-              <p data-i18n="statAppsLabel" class="text-xs text-[var(--muted)]">Total IPA Terindeks</p>
-            </div>
-
-            <div class="border-t border-[var(--border)] pt-4">
-              <div class="text-3xl font-bold tracking-tight">50+</div>
-              <p data-i18n="statSourcesLabel" class="text-xs text-[var(--muted)]">Source Digabung</p>
-            </div>
-
-            <div class="border-t border-[var(--border)] pt-4">
-              <div id="statStars" class="text-3xl font-bold tracking-tight">10</div>
-              <p data-i18n="statStarsLabel" class="text-xs text-[var(--muted)]">GitHub Stars</p>
-            </div>
-          </div>
-        </div>
-
-        <p data-i18n="syncNote" class="mt-6 border-t border-[var(--border)] pt-4 font-mono text-[11px] text-[var(--muted)]">
-          GitHub Actions Auto-Merge
-        </p>
-      </div>
-    </section>
-
-    <!-- Row 2: Infinite Marquee Compatible Signers -->
-    <section class="reveal mt-6">
-      <div class="marquee-wrap py-2">
-        <div class="marquee-track">
-          <span class="floating-glass rounded-full px-4 py-1.5 font-mono text-xs text-[var(--muted)]">AltStore</span>
-          <span class="floating-glass rounded-full px-4 py-1.5 font-mono text-xs text-[var(--muted)]">SideStore</span>
-          <span class="floating-glass rounded-full px-4 py-1.5 font-mono text-xs text-[var(--muted)]">ESign</span>
-          <span class="floating-glass rounded-full px-4 py-1.5 font-mono text-xs text-[var(--muted)]">FlekSt0re</span>
-          <span class="floating-glass rounded-full px-4 py-1.5 font-mono text-xs text-[var(--muted)]">Feather</span>
-          <span class="floating-glass rounded-full px-4 py-1.5 font-mono text-xs text-[#8b5cf6]">repo.json</span>
-          <!-- Duplicate for seamless loop -->
-          <span aria-hidden="true" class="floating-glass rounded-full px-4 py-1.5 font-mono text-xs text-[var(--muted)]">AltStore</span>
-          <span aria-hidden="true" class="floating-glass rounded-full px-4 py-1.5 font-mono text-xs text-[var(--muted)]">SideStore</span>
-          <span aria-hidden="true" class="floating-glass rounded-full px-4 py-1.5 font-mono text-xs text-[var(--muted)]">ESign</span>
-          <span aria-hidden="true" class="floating-glass rounded-full px-4 py-1.5 font-mono text-xs text-[var(--muted)]">FlekSt0re</span>
-          <span aria-hidden="true" class="floating-glass rounded-full px-4 py-1.5 font-mono text-xs text-[var(--muted)]">Feather</span>
-          <span aria-hidden="true" class="floating-glass rounded-full px-4 py-1.5 font-mono text-xs text-[#8b5cf6]">repo.json</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Row 3: Direct Repo URL & Quick Add Bento -->
-    <section id="add-source" class="mt-12 scroll-mt-24">
-      <div class="reveal mb-5 flex items-center justify-between">
-        <h2 data-i18n="addHeading" class="text-sm font-semibold uppercase tracking-wider">
-          Tambahkan Source
-        </h2>
-        <span class="font-mono text-xs text-[#8b5cf6]">5 SIGNERS</span>
-      </div>
-
-      <!-- Copy URL Bar -->
-      <div class="bento-card reveal mb-4 flex flex-col gap-3 rounded-3xl p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div class="min-w-0 flex-1">
-          <p data-i18n="rawUrlLabel" class="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
-            Direct Raw URL
-          </p>
-          <code id="repoUrlText" class="mt-1 block truncate font-mono text-xs text-[#8b5cf6] sm:text-[13px]">
-            https://raw.githubusercontent.com/RadhityaOG/IPA-Libary/refs/heads/main/repo.json
-          </code>
-        </div>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
         <button
           type="button"
           data-copy-repo
-          data-i18n="btnCopyShort"
-          class="shrink-0 rounded-xl border border-[#8b5cf6]/40 bg-[#8b5cf6]/10 px-4 py-2 font-mono text-xs font-medium text-[#8b5cf6] transition hover:bg-[#8b5cf6] hover:text-white"
+          class="inline-flex items-center gap-2 rounded-full bg-[#8b5cf6] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#7c3aed]"
         >
-          Copy URL
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path stroke-linecap="round" d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+          </svg>
+          <span data-i18n="btnCopyMaster">Copy Master URL</span>
         </button>
-      </div>
-
-      <!-- Signer Cards (Asymmetric Bento) -->
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <a
-          id="linkAltStore"
-          href="altstore://source?url="
-          class="bento-card reveal delay-1 flex flex-col justify-between rounded-3xl p-5"
-        >
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold tracking-tight">AltStore</h3>
-            <span class="font-mono text-xs text-[#8b5cf6]">↗</span>
-          </div>
-          <p data-i18n="cardAlt" class="mt-2 text-xs leading-relaxed text-[var(--muted)]">
-            Langsung buka di AltStore iOS buat tambah source otomatis.
-          </p>
-        </a>
 
         <a
-          id="linkSideStore"
-          href="sidestore://source?url="
-          class="bento-card reveal delay-2 flex flex-col justify-between rounded-3xl p-5"
+          href="https://github.com/RadhityaOG/IPA-Libary"
+          target="_blank"
+          rel="noopener"
+          data-i18n="btnViewGithub"
+          class="floating-glass inline-flex items-center rounded-full px-6 py-3 text-sm font-medium transition hover:border-[#8b5cf6]/50"
         >
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold tracking-tight">SideStore</h3>
-            <span class="font-mono text-xs text-[#8b5cf6]">↗</span>
-          </div>
-          <p data-i18n="cardSide" class="mt-2 text-xs leading-relaxed text-[var(--muted)]">
-            One-tap import langsung ke tab Sources SideStore.
-          </p>
+          View on GitHub
         </a>
-
-        <a
-          id="linkESign"
-          href="esign://addsource?url="
-          class="bento-card reveal delay-3 flex flex-col justify-between rounded-3xl p-5"
-        >
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold tracking-tight">ESign</h3>
-            <span class="font-mono text-xs text-[#8b5cf6]">↗</span>
-          </div>
-          <p data-i18n="cardESign" class="mt-2 text-xs leading-relaxed text-[var(--muted)]">
-            Tambah langsung ke App Store → App Source di ESign.
-          </p>
-        </a>
-
-        <a
-          id="linkFeather"
-          href="feather://source/"
-          class="bento-card reveal delay-1 flex flex-col justify-between rounded-3xl p-5"
-        >
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold tracking-tight">Feather</h3>
-            <span class="font-mono text-xs text-[#8b5cf6]">↗</span>
-          </div>
-          <p data-i18n="cardFeather" class="mt-2 text-xs leading-relaxed text-[var(--muted)]">
-            Import cepat ke daftar Repositories Feather.
-          </p>
-        </a>
-
-        <button
-          id="btnFlekSt0re"
-          type="button"
-          class="bento-card reveal delay-2 sm:col-span-2 lg:col-span-2 flex flex-col justify-between rounded-3xl p-5 text-left"
-        >
-          <div class="flex w-full items-center justify-between">
-            <h3 class="font-semibold tracking-tight">FlekSt0re</h3>
-            <span data-i18n="badgeCopyGuide" class="rounded-md border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 px-2 py-0.5 font-mono text-[10px] text-[#8b5cf6]">
-              COPY &amp; GUIDE
-            </span>
-          </div>
-          <p data-i18n="cardFlek" class="mt-2 text-xs leading-relaxed text-[var(--muted)]">
-            Salin URL repo otomatis lalu lanjut ke langkah tempel manual di FlekSt0re (paling aman biar nggak gagal redirect).
-          </p>
-        </button>
       </div>
     </section>
 
-    <!-- Row 4: Tabbed Installation Guide -->
-    <section id="guide" class="mt-14 scroll-mt-24">
-      <div class="reveal mb-5">
-        <h2 data-i18n="guideHeading" class="text-sm font-semibold uppercase tracking-wider">
-          Panduan Pemasangan
-        </h2>
-      </div>
-
-      <div class="bento-card reveal rounded-3xl p-5 sm:p-7">
-        <div role="tablist" aria-label="Installation tabs" class="flex flex-wrap gap-2 border-b border-[var(--border)] pb-4">
-          <button type="button" role="tab" data-tab="altstore" class="tab-btn rounded-xl px-3.5 py-2 font-mono text-xs font-medium transition">AltStore</button>
-          <button type="button" role="tab" data-tab="sidestore" class="tab-btn rounded-xl px-3.5 py-2 font-mono text-xs font-medium transition">SideStore</button>
-          <button type="button" role="tab" data-tab="esign" class="tab-btn rounded-xl px-3.5 py-2 font-mono text-xs font-medium transition">ESign</button>
-          <button type="button" role="tab" data-tab="flekst0re" class="tab-btn rounded-xl px-3.5 py-2 font-mono text-xs font-medium transition">FlekSt0re</button>
-          <button type="button" role="tab" data-tab="feather" class="tab-btn rounded-xl px-3.5 py-2 font-mono text-xs font-medium transition">Feather</button>
+    <!-- 2. Infinite Marquee Signers -->
+    <section class="reveal mt-10">
+      <div class="marquee-wrap py-3">
+        <div class="marquee-track text-sm font-medium text-[var(--muted)]">
+          <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>AltStore</span>
+          <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>SideStore</span>
+          <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>ESign</span>
+          <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>FlekSt0re</span>
+          <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>Feather</span>
+          <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>Scarlet</span>
+          <span aria-hidden="true" class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>AltStore</span>
+          <span aria-hidden="true" class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>SideStore</span>
+          <span aria-hidden="true" class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>ESign</span>
+          <span aria-hidden="true" class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>FlekSt0re</span>
+          <span aria-hidden="true" class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>Feather</span>
+          <span aria-hidden="true" class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-[#8b5cf6]"></span>Scarlet</span>
         </div>
-
-        <ol id="guideSteps" class="mt-5 space-y-3 text-sm leading-relaxed text-[var(--muted)]"></ol>
       </div>
     </section>
 
-    <!-- Row 5: How It Works (3-Column Bento Strip) -->
-    <section class="mt-14">
-      <div class="reveal mb-5">
-        <h2 data-i18n="archHeading" class="text-sm font-semibold uppercase tracking-wider">
-          Di Balik Repo
-        </h2>
+    <!-- 3. Designed for maximum convenience (Bento Features) -->
+    <section id="features" class="mt-16 scroll-mt-24">
+      <h2
+        data-i18n="featuresHeading"
+        class="reveal text-center text-3xl font-bold tracking-tight sm:text-4xl"
+      >
+        Designed for maximum convenience.
+      </h2>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-12">
+        <article class="bento-card reveal md:col-span-7 rounded-3xl p-6 sm:p-7">
+          <h3 data-i18n="feat1Title" class="text-xl font-bold tracking-tight">
+            Auto-Merge Pipeline
+          </h3>
+          <p data-i18n="feat1Desc" class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
+            Script Python + GitHub Actions otomatis nggabungin puluhan source AltStore komunitas ke satu file <code class="font-mono text-xs text-[#8b5cf6]">repo.json</code>.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-full border border-[var(--border)] px-3.5 py-1.5 font-mono text-xs text-[var(--muted)]">python</span>
+            <span class="rounded-full border border-[var(--border)] px-3.5 py-1.5 font-mono text-xs text-[var(--muted)]">github-actions</span>
+            <span class="rounded-full border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 px-3.5 py-1.5 font-mono text-xs text-[#8b5cf6]">deduplicated</span>
+          </div>
+        </article>
+
+        <article class="bento-card reveal delay-1 md:col-span-5 flex flex-col justify-center rounded-3xl p-6 sm:p-7">
+          <div id="statApps" class="text-5xl font-bold tracking-tight text-[#8b5cf6]">Live</div>
+          <h3 data-i18n="feat2Title" class="mt-3 text-lg font-bold tracking-tight">
+            Indexed IPAs
+          </h3>
+          <p data-i18n="feat2Desc" class="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
+            Dari 50+ source komunitas · <span id="statStars">10</span> GitHub stars.
+          </p>
+        </article>
+
+        <article class="bento-card reveal delay-2 md:col-span-6 rounded-3xl p-6 sm:p-7">
+          <h3 data-i18n="feat3Title" class="text-xl font-bold tracking-tight">
+            Duplicate Filter
+          </h3>
+          <p data-i18n="feat3Desc" class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
+            Aplikasi yang muncul berulang kali otomatis disaring biar katalog tetep rapi, ringan di-load, dan nggak bikin pusing.
+          </p>
+        </article>
+
+        <article class="bento-card reveal delay-3 md:col-span-6 rounded-3xl p-6 sm:p-7">
+          <h3 data-i18n="feat4Title" class="text-xl font-bold tracking-tight">
+            Universal AltSource Schema
+          </h3>
+          <p data-i18n="feat4Desc" class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
+            Ngikutin format standar JSON supaya langsung kebaca di mayoritas signer iOS:
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-medium">AltStore</span>
+            <span class="rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-medium">SideStore</span>
+            <span class="rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-medium">ESign</span>
+            <span class="rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-medium">FlekSt0re</span>
+            <span class="rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-medium">Feather</span>
+          </div>
+        </article>
       </div>
-      <div class="grid gap-4 sm:grid-cols-3">
-        <div class="bento-card reveal delay-1 rounded-3xl p-5">
-          <h3 data-i18n="arch1Title" class="font-mono text-xs text-[#8b5cf6]">Auto-Merge Pipeline</h3>
-          <p data-i18n="arch1Body" class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
-            Script Python + GitHub Actions otomatis nggabungin puluhan source AltStore komunitas ke satu file repo.json.
-          </p>
+    </section>
+
+    <!-- 4. Step-by-step Setup Guide + One-Tap Links -->
+    <section id="setup" class="mt-20 scroll-mt-24">
+      <h2
+        data-i18n="setupHeading"
+        class="reveal text-center text-3xl font-bold tracking-tight sm:text-4xl"
+      >
+        Step-by-step setup guide.
+      </h2>
+
+      <!-- Master URL Box (Non-overlapping Copy Header) -->
+      <div class="code-box reveal mt-8 overflow-hidden rounded-2xl">
+        <div class="flex items-center justify-between border-b border-[var(--border)] px-4 py-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">master repo.json url</span>
+          <button
+            type="button"
+            data-copy-repo
+            data-i18n="copyBtn"
+            class="rounded-lg border border-[var(--border)] px-2.5 py-1 font-mono text-[11px] font-medium transition hover:border-[#8b5cf6]/60 hover:text-[#8b5cf6]"
+          >
+            Copy
+          </button>
         </div>
-        <div class="bento-card reveal delay-2 rounded-3xl p-5">
-          <h3 data-i18n="arch2Title" class="font-mono text-xs text-[#8b5cf6]">Duplicate Filter</h3>
-          <p data-i18n="arch2Body" class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
-            Entri aplikasi yang dobel disaring biar katalog tetep rapi, ringan di-load, dan gampang dicari.
-          </p>
-        </div>
-        <div class="bento-card reveal delay-3 rounded-3xl p-5">
-          <h3 data-i18n="arch3Title" class="font-mono text-xs text-[#8b5cf6]">Universal Schema</h3>
-          <p data-i18n="arch3Body" class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
-            Tetep ngikutin format standar AltSource JSON supaya jalan mulus di mayoritas iOS signer populer.
-          </p>
-        </div>
+        <pre class="overflow-x-auto px-4 py-3.5 font-mono text-xs text-[#8b5cf6]"><code>https://raw.githubusercontent.com/RadhityaOG/IPA-Libary/refs/heads/main/repo.json</code></pre>
       </div>
+
+      <!-- One-tap Quick Add Row -->
+      <div class="reveal mt-4 flex flex-wrap justify-center gap-2">
+        <a id="linkAltStore" href="#" class="floating-glass rounded-full px-4 py-2 text-xs font-medium transition hover:border-[#8b5cf6]/60 hover:text-[#8b5cf6]">AltStore ↗</a>
+        <a id="linkSideStore" href="#" class="floating-glass rounded-full px-4 py-2 text-xs font-medium transition hover:border-[#8b5cf6]/60 hover:text-[#8b5cf6]">SideStore ↗</a>
+        <a id="linkESign" href="#" class="floating-glass rounded-full px-4 py-2 text-xs font-medium transition hover:border-[#8b5cf6]/60 hover:text-[#8b5cf6]">ESign ↗</a>
+        <a id="linkFeather" href="#" class="floating-glass rounded-full px-4 py-2 text-xs font-medium transition hover:border-[#8b5cf6]/60 hover:text-[#8b5cf6]">Feather ↗</a>
+        <button id="btnFlekSt0re" type="button" class="floating-glass rounded-full px-4 py-2 text-xs font-medium transition hover:border-[#8b5cf6]/60 hover:text-[#8b5cf6]">FlekSt0re (Copy)</button>
+      </div>
+
+      <div class="bento-card reveal mt-5 rounded-3xl p-5 sm:p-7">
+        <div role="tablist" aria-label="Install guide tabs" class="flex flex-wrap gap-2 border-b border-[var(--border)] pb-4">
+          <button type="button" role="tab" data-tab="altstore" class="tab-btn rounded-full px-4 py-2 text-xs font-semibold transition">AltStore</button>
+          <button type="button" role="tab" data-tab="sidestore" class="tab-btn rounded-full px-4 py-2 text-xs font-semibold transition">SideStore</button>
+          <button type="button" role="tab" data-tab="esign" class="tab-btn rounded-full px-4 py-2 text-xs font-semibold transition">ESign</button>
+          <button type="button" role="tab" data-tab="flekst0re" class="tab-btn rounded-full px-4 py-2 text-xs font-semibold transition">FlekSt0re</button>
+          <button type="button" role="tab" data-tab="feather" class="tab-btn rounded-full px-4 py-2 text-xs font-semibold transition">Feather</button>
+        </div>
+        <ol id="guideSteps" class="mt-6 space-y-4 text-sm leading-relaxed text-[var(--muted)]"></ol>
+      </div>
+    </section>
+
+    <!-- 5. FAQ -->
+    <section id="faq" class="mt-20 scroll-mt-24">
+      <h2
+        data-i18n="faqHeading"
+        class="reveal text-center text-3xl font-bold tracking-tight sm:text-4xl"
+      >
+        Frequently Asked Questions
+      </h2>
+      <div id="faqList" class="reveal mt-8 divide-y divide-[var(--border)] border-y border-[var(--border)]"></div>
     </section>
   </main>
 
-  <footer class="border-t border-[var(--border)] py-8 text-center text-xs text-[var(--muted)]">
-    <span data-i18n="footerText">RadhityaOG · GHN Library · Dibangun &amp; di-iterasi pake eksplorasi AI.</span>
+  <footer class="border-t border-[var(--border)] py-10 text-center text-xs leading-relaxed text-[var(--muted)]">
+    <p>Built by <span class="font-semibold text-[var(--text)]">RadhityaOG</span> · GHN Library.</p>
+    <p class="mt-1">Copyright © 2026 IPA-Libary. All rights reserved.</p>
   </footer>
 
-  <!-- Floating Toast -->
   <div
     id="toast"
     role="status"
     aria-live="polite"
     class="toast-hidden fixed bottom-6 left-1/2 z-50 rounded-full border border-[#8b5cf6]/40 bg-[var(--surface-solid)] px-4 py-2 font-mono text-xs text-[#8b5cf6] shadow-xl transition-all duration-250"
   >
-    URL copied
+    Copied
   </div>
 
   <script>
     const REPO_URL = 'https://raw.githubusercontent.com/RadhityaOG/IPA-Libary/refs/heads/main/repo.json';
     const GH_API_URL = 'https://api.github.com/repos/RadhityaOG/IPA-Libary';
 
-    // Set one-tap deep links
     document.getElementById('linkAltStore').href = `altstore://source?url=${encodeURIComponent(REPO_URL)}`;
     document.getElementById('linkSideStore').href = `sidestore://source?url=${encodeURIComponent(REPO_URL)}`;
     document.getElementById('linkESign').href = `esign://addsource?url=${encodeURIComponent(REPO_URL)}`;
     document.getElementById('linkFeather').href = `feather://source/${REPO_URL}`;
 
     const safeStorage = {
-      get(key) {
-        try { return localStorage.getItem(key); } catch { return null; }
-      },
-      set(key, val) {
-        try { localStorage.setItem(key, val); } catch {}
-      },
+      get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+      set(key, val) { try { localStorage.setItem(key, val); } catch {} },
     };
 
-    // Translations (ID / EN) — shared key 'ghn-lang' with Profile Hub
     const translations = {
       id: {
         navEcosystem: 'Ekosistem',
         navSubtitle: 'Semua web jalan terpisah, tapi nyambung lewat satu navigasi.',
+        navOnPage: 'Di Halaman Ini',
+        navFeatures: 'Features',
+        navSetup: 'Setup Guide',
+        navFaq: 'FAQ',
         btnGithub: 'GitHub Profile',
-        heroBadge: 'Auto-updated repo.json',
-        heroLabel: 'iOS Sideloading Repository',
-        heroDesc: 'Satu link repository all-in-one yang nggabungin puluhan source AltStore komunitas secara otomatis lengkap sama filter duplikat. Siap dipasang di FlekSt0re, ESign, AltStore, SideStore, dan Feather.',
-        btnCopyUrl: 'Salin Link Repo',
-        btnQuickAdd: 'Pasang Sekarang',
-        sourceCode: 'Source Code ↗',
-        statHeading: 'Status Repo',
-        statAppsLabel: 'Total IPA Terindeks',
-        statSourcesLabel: 'Source Digabung',
-        statStarsLabel: 'GitHub Stars',
-        syncNote: 'GitHub Actions Auto-Merge',
-        addHeading: 'Tambahkan Source',
-        rawUrlLabel: 'Direct Raw URL',
-        btnCopyShort: 'Copy URL',
-        cardAlt: 'Langsung buka di AltStore iOS buat tambah source otomatis.',
-        cardSide: 'One-tap import langsung ke tab Sources SideStore.',
-        cardESign: 'Tambah langsung ke App Store → App Source di ESign.',
-        cardFeather: 'Import cepat ke daftar Repositories Feather.',
-        badgeCopyGuide: 'COPY & GUIDE',
-        cardFlek: 'Salin URL repo otomatis lalu lanjut ke langkah tempel manual di FlekSt0re (paling aman biar nggak gagal redirect).',
-        guideHeading: 'Panduan Pemasangan',
-        archHeading: 'Di Balik Repo',
-        arch1Title: 'Auto-Merge Pipeline',
-        arch1Body: 'Script Python + GitHub Actions otomatis nggabungin puluhan source AltStore komunitas ke satu file repo.json.',
-        arch2Title: 'Duplicate Filter',
-        arch2Body: 'Entri aplikasi yang dobel disaring biar katalog tetep rapi, ringan di-load, dan gampang dicari.',
-        arch3Title: 'Universal Schema',
-        arch3Body: 'Tetep ngikutin format standar AltSource JSON supaya jalan mulus di mayoritas iOS signer populer.',
-        footerText: 'RadhityaOG · GHN Library · Dibangun & di-iterasi pake eksplorasi AI.',
-        toastCopied: 'Link repo.json berhasil disalin.',
-        toastFlek: 'Link disalin — tempel manual di FlekSt0re.',
+        heroBadge: 'All-in-One Master Source',
+        heroTitle: 'One Repository Link. Every App Available.',
+        heroDesc: 'Puluhan source komunitas terkurasi digabung jadi satu link terstruktur, bikin sideloading iOS jauh lebih simpel buat pemula maupun power user.',
+        btnCopyMaster: 'Copy Master URL',
+        btnViewGithub: 'View on GitHub',
+        featuresHeading: 'Designed for maximum convenience.',
+        feat1Title: 'Auto-Merge Pipeline',
+        feat1Desc: 'Script Python + GitHub Actions otomatis nggabungin puluhan source AltStore komunitas ke satu file repo.json.',
+        feat2Title: 'Indexed IPAs',
+        feat2Desc: 'Dari 50+ source komunitas tergabung otomatis.',
+        feat3Title: 'Duplicate Filter',
+        feat3Desc: 'Aplikasi yang muncul berulang kali otomatis disaring biar katalog tetep rapi, ringan di-load, dan nggak bikin pusing.',
+        feat4Title: 'Universal AltSource Schema',
+        feat4Desc: 'Ngikutin format standar JSON supaya langsung kebaca di mayoritas signer iOS:',
+        setupHeading: 'Step-by-step setup guide.',
+        faqHeading: 'Frequently Asked Questions',
+        copyBtn: 'Copy',
+        toastCopied: 'Master URL berhasil disalin.',
+        toastFlek: 'URL disalin — tempel manual di FlekSt0re.',
       },
       en: {
         navEcosystem: 'Ecosystem',
         navSubtitle: 'Separate repos, unified under one navigation.',
+        navOnPage: 'On This Page',
+        navFeatures: 'Features',
+        navSetup: 'Setup Guide',
+        navFaq: 'FAQ',
         btnGithub: 'GitHub Profile',
-        heroBadge: 'Auto-updated repo.json',
-        heroLabel: 'iOS Sideloading Repository',
-        heroDesc: 'One all-in-one repository URL that automatically merges dozens of community AltSources with duplicate filtering. Ready for FlekSt0re, ESign, AltStore, SideStore, and Feather.',
-        btnCopyUrl: 'Copy Repo URL',
-        btnQuickAdd: 'Quick Add',
-        sourceCode: 'Source Code ↗',
-        statHeading: 'Repo Status',
-        statAppsLabel: 'Indexed IPAs',
-        statSourcesLabel: 'Merged Sources',
-        statStarsLabel: 'GitHub Stars',
-        syncNote: 'GitHub Actions Auto-Merge',
-        addHeading: 'Add Source',
-        rawUrlLabel: 'Direct Raw URL',
-        btnCopyShort: 'Copy URL',
-        cardAlt: 'Launch AltStore on iOS to add this source directly.',
-        cardSide: 'One-tap import straight into SideStore Sources.',
-        cardESign: 'Jump straight into App Store → App Source in ESign.',
-        cardFeather: 'Quick import into your Feather Repositories list.',
-        badgeCopyGuide: 'COPY & GUIDE',
-        cardFlek: 'Copies the repo URL and jumps to manual paste steps in FlekSt0re (most reliable without redirect issues).',
-        guideHeading: 'Install Guide',
-        archHeading: 'Under the Hood',
-        arch1Title: 'Auto-Merge Pipeline',
-        arch1Body: 'Python script + GitHub Actions automatically combine dozens of community AltSources into one repo.json.',
-        arch2Title: 'Duplicate Filter',
-        arch2Body: 'Duplicate app entries are filtered out so the catalog stays clean, fast to load, and easy to browse.',
-        arch3Title: 'Universal Schema',
-        arch3Body: 'Follows the standard AltSource JSON schema to stay compatible with most popular iOS signers.',
-        footerText: 'RadhityaOG · GHN Library · Built & iterated through AI exploration.',
-        toastCopied: 'repo.json URL copied to clipboard.',
+        heroBadge: 'All-in-One Master Source',
+        heroTitle: 'One Repository Link. Every App Available.',
+        heroDesc: 'We merge dozens of verified community app sources into a single structured link, making sideloading effortless for beginners and power users alike.',
+        btnCopyMaster: 'Copy Master URL',
+        btnViewGithub: 'View on GitHub',
+        featuresHeading: 'Designed for maximum convenience.',
+        feat1Title: 'Auto-Merge Pipeline',
+        feat1Desc: 'Python script + GitHub Actions automatically combine dozens of community AltSources into a single repo.json.',
+        feat2Title: 'Indexed IPAs',
+        feat2Desc: 'Aggregated automatically from 50+ community sources.',
+        feat3Title: 'Duplicate Filter',
+        feat3Desc: 'Duplicate app entries are filtered out so the catalog stays clean, fast to load, and easy to browse.',
+        feat4Title: 'Universal AltSource Schema',
+        feat4Desc: 'Follows the standard AltSource JSON schema to stay compatible with most popular iOS signers:',
+        setupHeading: 'Step-by-step setup guide.',
+        faqHeading: 'Frequently Asked Questions',
+        copyBtn: 'Copy',
+        toastCopied: 'Master URL copied to clipboard.',
         toastFlek: 'URL copied — paste it manually in FlekSt0re.',
       },
     };
@@ -681,13 +578,13 @@
     const guides = {
       id: {
         altstore: [
-          'Klik tombol AltStore di atas atau salin link repo.json.',
-          'Kalau pake cara manual: buka AltStore → tab Browse → ketuk ikon Sources di pojok kiri atas.',
+          'Klik tombol AltStore di atas atau salin Master URL repo.json.',
+          'Manual: buka AltStore → tab Browse → ketuk ikon Sources di pojok kiri atas.',
           'Ketuk tombol +, tempel URL repo.json, lalu konfirmasi Add Source.',
         ],
         sidestore: [
-          'Pastikan WireGuard / VPN SideStore aktif sebelum nambah source.',
-          'Klik tombol SideStore di atas, atau buka tab Browse → Sources → ikon +.',
+          'Pastikan VPN SideStore aktif sebelum nambah source.',
+          'Klik tombol SideStore di atas, atau buka tab Browse → Sources → +.',
           'Tempel URL repo.json lalu tunggu daftar aplikasi selesai dimuat.',
         ],
         esign: [
@@ -696,78 +593,175 @@
           'Ketuk +, tempel URL repo.json, lalu simpan.',
         ],
         flekst0re: [
-          'Klik kartu FlekSt0re di atas supaya URL repo.json otomatis tersalin.',
+          'Klik tombol FlekSt0re (Copy) di atas biar URL otomatis tersalin.',
           'Buka FlekSt0re → masuk ke menu Repositories / Sources.',
           'Pilih Add Repository, tempel link yang barusan disalin, lalu refresh.',
         ],
         feather: [
           'Klik tombol Feather di atas untuk import cepat.',
-          'Untuk cara manual: buka Feather → tab Sources → ketuk ikon +.',
-          'Tempel URL repo.json lalu tunggu indexing aplikasi selesai.',
+          'Manual: buka Feather → tab Sources → ketuk ikon +.',
+          'Tempel URL repo.json lalu tunggu indexing selesai.',
         ],
       },
       en: {
         altstore: [
-          'Tap the AltStore card above or copy the raw repo.json URL.',
+          'Tap the AltStore button above or copy the raw repo.json URL.',
           'Manually: open AltStore → Browse → tap Sources in the top-left corner.',
           'Tap +, paste the repo.json URL, and confirm Add Source.',
         ],
         sidestore: [
-          'Make sure your SideStore VPN is active before adding sources.',
-          'Tap the SideStore card above, or open Browse → Sources → +.',
-          'Paste the repo.json URL and wait for the catalog to sync.',
+          'Ensure your SideStore VPN is active before adding sources.',
+          'Tap the SideStore button above, or go to Browse → Sources → +.',
+          'Paste the repo.json URL and wait for apps to sync.',
         ],
         esign: [
-          'Tap the ESign card above, or open ESign manually.',
+          'Tap the ESign button above, or open ESign manually.',
           'Go to App Store → App Source in the top-left corner.',
           'Tap +, paste the repo.json URL, and save.',
         ],
         flekst0re: [
-          'Tap the FlekSt0re card above to copy the repo.json URL automatically.',
+          'Tap FlekSt0re (Copy) above to copy the repo.json URL.',
           'Open FlekSt0re and navigate to Repositories / Sources.',
-          'Select Add Repository, paste the copied URL, and refresh.',
+          'Tap Add Repository, paste the URL, and refresh.',
         ],
         feather: [
-          'Tap the Feather card above for one-tap import.',
+          'Tap the Feather button above for one-tap import.',
           'Manually: open Feather → Sources → tap +.',
           'Paste the repo.json URL and wait for indexing to finish.',
         ],
       },
     };
 
+    const faqData = {
+      id: [
+        { q: 'Apakah URL repo.json ini otomatis update?', a: 'Iya. GitHub Actions jalan rutin buat narik pembaruan dari source komunitas dan menyaring duplikat tanpa lu perlu update URL di signer.' },
+        { q: 'Kenapa beberapa IPA nggak muncul atau gagal download?', a: 'Repo ini cuma mengagregasi link dari source pihak ketiga. Kalau ada file mati atau dipindah dari sumber aslinya, link bakal ke-skip saat update berikutnya.' },
+        { q: 'Mana yang paling aman: one-tap atau tempel manual?', a: 'Kalau redirect app signer gagal di Safari iOS, tinggal Copy Master URL lalu tempel manual di menu Sources masing-masing signer.' },
+      ],
+      en: [
+        { q: 'Does repo.json update automatically?', a: 'Yes. GitHub Actions regularly pulls updates from community sources and filters duplicates while keeping your single URL unchanged.' },
+        { q: 'Why does an IPA fail to download?', a: 'This repo aggregates third-party sources. If an upstream link expires or moves, it reflects on the next sync.' },
+        { q: 'One-tap button or manual paste?', a: 'If Safari blocks or misses a deep-link redirect, simply copy the Master URL and paste it directly inside your signer Sources tab.' },
+      ],
+    };
+
     let currentLang = safeStorage.get('ghn-lang') || 'id';
     let currentTab = 'altstore';
 
-    const langBtn = document.getElementById('langBtn');
-    const langID = document.getElementById('langID');
-    const langEN = document.getElementById('langEN');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('toast-hidden');
+      toast.classList.add('toast-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('toast-visible');
+        toast.classList.add('toast-hidden');
+      }, 2400);
+    }
+
+    async function copyRepoUrl(msg) {
+      try {
+        await navigator.clipboard.writeText(REPO_URL);
+      } catch {
+        const temp = document.createElement('textarea');
+        temp.value = REPO_URL;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        temp.remove();
+      }
+      showToast(msg || translations[currentLang].toastCopied);
+    }
+
+    document.querySelectorAll('[data-copy-repo]').forEach((btn) => {
+      btn.addEventListener('click', () => copyRepoUrl());
+    });
+
     const guideSteps = document.getElementById('guideSteps');
     const tabButtons = document.querySelectorAll('.tab-btn');
 
     function renderGuide(tab) {
       currentTab = tab;
       tabButtons.forEach((btn) => {
-        const isActive = btn.getAttribute('data-tab') === tab;
-        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        btn.className = isActive
-          ? 'tab-btn rounded-xl border border-[#8b5cf6]/40 bg-[#8b5cf6] px-3.5 py-2 font-mono text-xs font-semibold text-white transition'
-          : 'tab-btn rounded-xl border border-[var(--border)] px-3.5 py-2 font-mono text-xs font-medium text-[var(--muted)] transition hover:border-[#8b5cf6]/50 hover:text-[var(--text)]';
+        const active = btn.getAttribute('data-tab') === tab;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = active
+          ? 'tab-btn rounded-full border border-[#8b5cf6]/40 bg-[#8b5cf6] px-4 py-2 text-xs font-semibold text-white transition'
+          : 'tab-btn rounded-full border border-[var(--border)] px-4 py-2 text-xs font-medium text-[var(--muted)] transition hover:border-[#8b5cf6]/50 hover:text-[var(--text)]';
       });
-
       guideSteps.textContent = '';
       guides[currentLang][tab].forEach((step, idx) => {
         const li = document.createElement('li');
-        li.className = 'flex items-start gap-3';
-        const badge = document.createElement('span');
-        badge.className = 'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 font-mono text-[10px] font-semibold text-[#8b5cf6]';
-        badge.textContent = String(idx + 1);
+        li.className = 'flex items-start gap-3.5';
+        const num = document.createElement('span');
+        num.className = 'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#8b5cf6]/30 bg-[#8b5cf6]/10 font-mono text-xs font-semibold text-[#8b5cf6]';
+        num.textContent = String(idx + 1);
         const text = document.createElement('span');
+        text.className = 'pt-1';
         text.textContent = step;
-        li.appendChild(badge);
+        li.appendChild(num);
         li.appendChild(text);
         guideSteps.appendChild(li);
       });
     }
+
+    tabButtons.forEach((btn) => btn.addEventListener('click', () => renderGuide(btn.getAttribute('data-tab'))));
+
+    document.getElementById('btnFlekSt0re').addEventListener('click', () => {
+      copyRepoUrl(translations[currentLang].toastFlek);
+      renderGuide('flekst0re');
+    });
+
+    const faqList = document.getElementById('faqList');
+    function renderFaq() {
+      faqList.textContent = '';
+      faqData[currentLang].forEach((item, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'faq-item py-5';
+        wrap.setAttribute('data-open', 'false');
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'flex w-full items-center justify-between gap-4 text-left';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-controls', `faq-panel-${idx}`);
+
+        const qText = document.createElement('span');
+        qText.className = 'text-base font-semibold tracking-tight';
+        qText.textContent = item.q;
+        const icon = document.createElement('span');
+        icon.className = 'faq-icon shrink-0 font-mono text-xl leading-none text-[#8b5cf6]';
+        icon.textContent = '+';
+        btn.appendChild(qText);
+        btn.appendChild(icon);
+
+        const body = document.createElement('div');
+        body.className = 'faq-body';
+        body.id = `faq-panel-${idx}`;
+        const inner = document.createElement('div');
+        inner.className = 'faq-inner';
+        const ans = document.createElement('p');
+        ans.className = 'pt-3 pr-8 text-sm leading-relaxed text-[var(--muted)]';
+        ans.textContent = item.a;
+        inner.appendChild(ans);
+        body.appendChild(inner);
+
+        btn.addEventListener('click', () => {
+          const isOpen = wrap.getAttribute('data-open') === 'true';
+          wrap.setAttribute('data-open', isOpen ? 'false' : 'true');
+          btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+        });
+        wrap.appendChild(btn);
+        wrap.appendChild(body);
+        faqList.appendChild(wrap);
+      });
+    }
+
+    const langBtn = document.getElementById('langBtn');
+    const langID = document.getElementById('langID');
+    const langEN = document.getElementById('langEN');
 
     function applyLanguage(lang) {
       currentLang = lang;
@@ -779,18 +773,13 @@
       langID.className = lang === 'id' ? 'text-[#8b5cf6] font-semibold' : 'opacity-45';
       langEN.className = lang === 'en' ? 'text-[#8b5cf6] font-semibold' : 'opacity-45';
       renderGuide(currentTab);
+      renderFaq();
       safeStorage.set('ghn-lang', lang);
     }
 
-    tabButtons.forEach((btn) => {
-      btn.addEventListener('click', () => renderGuide(btn.getAttribute('data-tab')));
-    });
-    langBtn.addEventListener('click', () => {
-      applyLanguage(currentLang === 'id' ? 'en' : 'id');
-    });
+    langBtn.addEventListener('click', () => applyLanguage(currentLang === 'id' ? 'en' : 'id'));
     applyLanguage(currentLang);
 
-    // Theme Switch — shared key 'ghn-theme' with Profile Hub
     const themeBtn = document.getElementById('themeBtn');
     const sunIcon = document.getElementById('sunIcon');
     const moonIcon = document.getElementById('moonIcon');
@@ -803,57 +792,14 @@
       safeStorage.set('ghn-theme', theme);
     }
 
-    themeBtn.addEventListener('click', () => {
-      applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
-    });
+    themeBtn.addEventListener('click', () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'));
     applyTheme(safeStorage.get('ghn-theme') || 'dark');
 
-    // Toast + Clipboard helper
-    const toast = document.getElementById('toast');
-    let toastTimer;
-
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.remove('toast-hidden');
-      toast.classList.add('toast-visible');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('toast-visible');
-        toast.classList.add('toast-hidden');
-      }, 2400);
-    }
-
-    async function copyRepoUrl(customMessage) {
-      try {
-        await navigator.clipboard.writeText(REPO_URL);
-      } catch {
-        const temp = document.createElement('textarea');
-        temp.value = REPO_URL;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        temp.remove();
-      }
-      showToast(customMessage || translations[currentLang].toastCopied);
-    }
-
-    document.querySelectorAll('[data-copy-repo]').forEach((btn) => {
-      btn.addEventListener('click', () => copyRepoUrl());
-    });
-
-    document.getElementById('btnFlekSt0re').addEventListener('click', () => {
-      copyRepoUrl(translations[currentLang].toastFlek);
-      renderGuide('flekst0re');
-      document.getElementById('guide').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-
-    // Floating Navbar scroll depth
     const floatingNav = document.getElementById('floatingNav');
     window.addEventListener('scroll', () => {
       floatingNav.classList.toggle('nav-scrolled', window.scrollY > 18);
     }, { passive: true });
 
-    // Ecosystem Drawer
     const menuBtn = document.getElementById('menuBtn');
     const closeBtn = document.getElementById('closeBtn');
     const menuDrawer = document.getElementById('menuDrawer');
@@ -875,9 +821,7 @@
       menuDrawer.classList.add('translate-x-[115%]');
       menuBtn.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
-      setTimeout(() => {
-        menuOverlay.classList.add('hidden');
-      }, 280);
+      setTimeout(() => { menuOverlay.classList.add('hidden'); }, 280);
     }
 
     menuBtn.addEventListener('click', openMenu);
@@ -888,7 +832,6 @@
       if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') closeMenu();
     });
 
-    // Scroll Reveal
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) {
       document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
@@ -904,44 +847,14 @@
       document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
     }
 
-    // Live counters (graceful fallback if offline / rate-limited)
+    // Live Repo Counters (safe fallback)
     const statApps = document.getElementById('statApps');
-    const statStars = document.getElementById('statStars');
-
-    function animateNumber(el, target) {
-      if (reducedMotion) {
-        el.textContent = target.toLocaleString();
-        return;
-      }
-      const duration = 800;
-      const start = performance.now();
-      function frame(now) {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.round(eased * target).toLocaleString();
-        if (progress < 1) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    }
-
     fetch(REPO_URL)
       .then((res) => res.ok ? res.json() : Promise.reject())
       .then((data) => {
-        if (Array.isArray(data.apps)) animateNumber(statApps, data.apps.length);
-        else statApps.textContent = 'Live';
+        if (Array.isArray(data.apps)) statApps.textContent = data.apps.length.toLocaleString();
       })
-      .catch(() => {
-        statApps.textContent = 'Live';
-      });
-
-    fetch(GH_API_URL)
-      .then((res) => res.ok ? res.json() : Promise.reject())
-      .then((repo) => {
-        if (typeof repo.stargazers_count === 'number') animateNumber(statStars, repo.stargazers_count);
-      })
-      .catch(() => {
-        // Keep default fallback '10'
-      });
+      .catch(() => { statApps.textContent = 'Live'; });
   </script>
 </body>
 </html>
